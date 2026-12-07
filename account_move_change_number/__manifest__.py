@@ -10,7 +10,9 @@
     "website": "https://github.com/grap/grap-odoo-business",
     "license": "AGPL-3",
     "depends": [
+        # OCA
         "account_move_name_sequence",
+        "confirmation_wizard",
     ],
     "data": [
         "security/res_groups.xml",
