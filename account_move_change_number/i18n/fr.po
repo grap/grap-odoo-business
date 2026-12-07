@@ -21,22 +21,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_move_change_number/models/account_move.py:0
 #, python-format
-msgid ""
-"\n"
-"Account move renamed. Old name : %(oldname)s. New name : %(newname)s. Rename "
-"date : %(renamedate)s. Author : %(author)s."
+msgid "Are you sure you want to rename the %(move_qty)s moves ?"
 msgstr ""
-"\n"
-"Pièce comptable renommé. Ancien nom : %(oldname)s. Nouveau nom : "
-"%(newname)s. Nouvelle date : %(renamedate)s. Auteur·rice : %(author)s."
-
-#. module: account_move_change_number
-#: model_terms:ir.ui.view,arch_db:account_move_change_number.view_account_move_form
-msgid "Are you sure you want to rename this entry ?"
-msgstr "Etes vous sûr·e de vouloir renommer la pièce comptable ?"
 
 #. module: account_move_change_number
 #: model:res.groups,name:account_move_change_number.group_account_move_change_number
+#: model:ir.actions.server,name:account_move_change_number.model_account_action_rename_account_move_change_number
 msgid "Change Account Move Number"
 msgstr "Changer la numérotation des pièces comptables"
 
@@ -46,6 +36,12 @@ msgid "Journal Entry"
 msgstr "Pièce comptable"
 
 #. module: account_move_change_number
-#: model_terms:ir.ui.view,arch_db:account_move_change_number.view_account_move_form
-msgid "Rename Account Move (change Number)"
-msgstr "Pièce Comptable - Changer la numérotation"
+#. odoo-python
+#: code:addons/account_move_change_number/models/account_move.py:0
+#, python-format
+msgid ""
+"You can not rename account moves because you're not a member of the group "
+"'Rename Account Moves'"
+msgstr ""
+"Vous ne pouvez pas renommer les pièces comptables car vous n'êtes pas membre"
+" du groupe 'Renommer les pièces comptables'"

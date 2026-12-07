@@ -2,32 +2,41 @@
 # @author: Sylvain LE GAL (https://twitter.com/legalsylvain)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-from datetime import datetime
 
 from odoo import _, models
+from odoo.exceptions import UserError
 
 
 class AccountMove(models.Model):
     _inherit = "account.move"
 
-    def rename_account_move_change_number(self):
-        for move in self:
-            old_name = move.name
-            old_narration = move.narration or ""
+    def action_rename_account_move_change_number(self):
+        moves = self.browse(self.env.context.get("active_ids", []))
+        action = self.env["confirmation.wizard"].confirm_message(
+            _(
+                "Are you sure you want to rename the %(move_qty)s moves ?",
+                move_qty=len(moves),
+            ),
+            records=moves,
+            title="Confirm",
+            method="_rename_account_move_change_number",
+        )
+        return action
 
+    def _rename_account_move_change_number(self):
+        if not self.env.user.has_group(
+            "account_move_change_number.group_account_move_change_number"
+        ):
+            raise UserError(
+                _(
+                    "You can not rename account moves because you're not "
+                    "a member of the group 'Rename Account Moves'"
+                )
+            )
+        for move in self:
             move.button_cancel()
             # need to reset name to trigger new name
             move.name = "/"
             move.action_post()
 
-            # Add description of the change
-            move.narration = old_narration + _(
-                "\nAccount move renamed. Old name : %(oldname)s."
-                + " New name : %(newname)s. Rename date : %(renamedate)s."
-                + " Author : %(author)s.",
-                oldname=old_name,
-                newname=move.name,
-                renamedate=datetime.today().strftime("%d/%m/%Y"),
-                author=self.env.user.name,
-            )
         return True

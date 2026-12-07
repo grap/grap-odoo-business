@@ -20,5 +20,5 @@ class TestModule(TransactionCase):
             sequence.number_next_actual + 1
         ).zfill(sequence.padding)
 
-        self.move.rename_account_move_change_number()
+        self.move._rename_account_move_change_number()
         self.assertEqual(self.move.name, next_name, "Rename of Account Move failed.")
