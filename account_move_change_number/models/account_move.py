@@ -24,8 +24,11 @@ class AccountMove(models.Model):
         return action
 
     def _rename_account_move_change_number(self):
-        if not self.env.user.has_group(
-            "account_move_change_number.group_account_move_change_number"
+        if not (
+            self.env.is_admin()
+            or self.env.user.has_group(
+                "account_move_change_number.group_account_move_change_number"
+            )
         ):
             raise UserError(
                 _(
