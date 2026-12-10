@@ -4,7 +4,7 @@
 
 {
     "name": "Sale - eShop",
-    "version": "16.0.1.8.2",
+    "version": "16.0.1.9.0",
     "summary": "Allow connection to Odoo eShop Project",
     "category": "Sale",
     "author": "GRAP",
