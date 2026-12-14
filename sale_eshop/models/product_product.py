@@ -164,12 +164,8 @@ class ProductProduct(models.Model):
                 "category_sequence": category.sequence,
                 "category_name": category.name,
                 "category_complete_name": category.complete_name,
-                "category_image_write_date": category.image_512 and category.write_date,
-                "category_image_write_date_hash": category.image_512
-                and hash(category.write_date),
-                "product_image_write_date": product.image_512 and product.write_date,
-                "product_image_write_date_hash": product.image_512
-                and hash(product.write_date),
+                "category_image_write_date": category.write_date,
+                "product_image_write_date": product.write_date,
                 "uom_id": tmpl.uom_id.id,
                 "uom_eshop_description": tmpl.uom_id.eshop_description,
                 "eshop_minimum_qty": product.eshop_minimum_qty,

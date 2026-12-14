@@ -6,7 +6,7 @@ import logging
 import requests
 from requests.compat import urljoin
 
-from odoo import api, fields, models
+from odoo import api, models
 
 _logger = logging.getLogger(__name__)
 
@@ -17,11 +17,6 @@ class EshopMixin(models.AbstractModel):
 
     _eshop_fields = []
     _eshop_invalidation_type = False
-
-    @api.model
-    def _get_eshop_image_fields(self):
-        # Return image fields frem eshop image mixin
-        return getattr(type(self), "_eshop_image_fields", [])
 
     @api.model
     def _get_eshop_fields(self):
@@ -76,24 +71,9 @@ class EshopMixin(models.AbstractModel):
 
     def write(self, vals):
         vals = dict(vals)
-        # Detect image modif before writing to database
-        image_fields = set(self._get_eshop_image_fields())
-        modified_image_fields = image_fields.intersection(vals.keys())
-
-        if modified_image_fields:
-            vals["image_write_date"] = fields.Datetime.now()
-
         res = super().write(vals)
-
-        # Product template changed > propagate to variant
-        if modified_image_fields and self._name == "product.template":
-            self.product_variant_ids.write(
-                {"image_write_date": vals["image_write_date"]}
-            )
-
         if not self.env.context.get("install_mode"):
             self._write_eshop_invalidate(vals)
-
         return res
 
     def _write_eshop_invalidate(self, vals):
