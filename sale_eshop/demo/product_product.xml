@@ -7,6 +7,17 @@
 
 <odoo>
 
+    <record model="product.product" id="product_with_large_name">
+        <field name="name">Product with a very very very very very very very very very very very very very very very very very huge name that will be cut</field>
+        <field name="categ_id" ref="product.product_category_all" />
+        <field name="list_price">3.10</field>
+        <field name="eshop_category_id" ref="category_with_large_name" />
+        <field name="uom_id" ref="uom.product_uom_unit" />
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="taxes_id" eval="[(4, ref('tax_15_vat_incl'))]"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
     <record model="product.product" id="product_banana">
         <field name="name">Banana</field>
         <field name="categ_id" ref="product.product_category_all" />

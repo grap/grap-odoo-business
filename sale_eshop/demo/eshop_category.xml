@@ -11,6 +11,11 @@
         <field name="type">normal</field>
     </record>
 
+    <record model="eshop.category" id="category_with_large_name">
+        <field name="name">A Category with a very very very very very very very very very very very huge name that will be cut</field>
+        <field name="type">normal</field>
+    </record>
+
     <record model="eshop.category" id="category_fruit_vegetable">
         <field name="name">Fruits and Vegetables</field>
         <field name="type">view</field>
