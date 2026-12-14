@@ -46,6 +46,7 @@ class ResCompany(models.Model):
         "eshop_hosting",
         "eshop_registered_capital",
         "eshop_consumer_mediation",
+        "eshop_admin_partner_id",
     ]
 
     _eshop_image_fields = ["eshop_image_128"]
@@ -128,6 +129,12 @@ class ResCompany(models.Model):
     eshop_invalidation_key = fields.Char(
         string="Invalidation Key",
         compute="_compute_eshop_invalidation_key",
+    )
+
+    eshop_admin_partner_id = fields.Many2one(
+        comodel_name="res.partner",
+        help="This partner will have the possibility"
+        " to see the cache content in the eshop",
     )
 
     # Legal notices field
