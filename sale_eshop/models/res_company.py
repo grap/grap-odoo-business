@@ -94,18 +94,15 @@ class ResCompany(models.Model):
     # PAYMENT METHODS
     eshop_wallet_enabled = fields.Boolean(
         string="Enable Account Customer Wallet",
-        default=True,
         help="Permits your customer to pay with their wallet.",
     )
 
     eshop_wallet_recharge_bank = fields.Boolean(
-        string="Enable recharging Wallet account with bank transfer",
-        default=False,
+        string="Enable recharging Wallet account with bank transfer"
     )
 
     eshop_mollie_enabled = fields.Boolean(
-        string="Enable online payment with Mollie.com",
-        default=False,
+        string="Enable online payment with Mollie.com"
     )
 
     eshop_pay_on_site = fields.Boolean(
@@ -121,10 +118,7 @@ class ResCompany(models.Model):
     )
 
     # fields related to ir.config_parameter
-    eshop_url = fields.Char(
-        string="eShop URL",
-        compute="_compute_eshop_url",
-    )
+    eshop_url = fields.Char(string="eShop URL", compute="_compute_eshop_url")
 
     eshop_invalidation_key = fields.Char(
         string="Invalidation Key",
