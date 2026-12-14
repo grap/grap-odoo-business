@@ -82,7 +82,7 @@ class ProductProduct(models.Model):
     def _compute_eshop_taxes_description(self):
         for product in self:
             product.eshop_taxes_description = ", ".join(
-                product.mapped("taxes_id.description")
+                [x.description if x.description else x.name for x in product.taxes_id]
             )
 
     @api.depends(
