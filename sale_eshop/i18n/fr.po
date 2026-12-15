@@ -933,7 +933,7 @@ msgstr "Quantité minimum pour la eBoutique"
 #. module: sale_eshop
 #: model:ir.ui.menu,name:sale_eshop.menu_sale_recovery_moment_menu_app
 msgid "Moments and Places"
-msgstr "Moments et Lieux"
+msgstr "Créneaux et Lieux"
 
 #. module: sale_eshop
 #: model:ir.model.fields,field_description:sale_eshop.field_eshop_category__name
@@ -1097,23 +1097,23 @@ msgstr "Fournit une vue arbre pour naviguer dans le catalogue."
 #. module: sale_eshop
 #: model:ir.model.fields,field_description:sale_eshop.field_sale_order__recovery_extra_cost
 msgid "Recovery Extra Cost"
-msgstr "Coût supplémentaire pour le moment de récupération"
+msgstr "Coût supplémentaire pour le créneau de récupération"
 
 #. module: sale_eshop
 #: model:ir.ui.menu,name:sale_eshop.menu_sale_recovery_moment_group_app
 msgid "Recovery Moment Groups"
-msgstr "Groupes de moments de récupérations"
+msgstr "Groupes de créneaux de récupérations"
 
 #. module: sale_eshop
 #: model:ir.model,name:sale_eshop.model_sale_recovery_moment
 #: model:ir.ui.menu,name:sale_eshop.menu_sale_recovery_moment_app
 msgid "Recovery Moments"
-msgstr "Moments de récupération"
+msgstr "Créneaux de récupération"
 
 #. module: sale_eshop
 #: model:ir.model.fields,field_description:sale_eshop.field_sale_order__recovery_name
 msgid "Recovery Name"
-msgstr "Nom du moment de récupération"
+msgstr "Nom du créneau de récupération"
 
 #. module: sale_eshop
 #: model:ir.model,name:sale_eshop.model_sale_recovery_place
