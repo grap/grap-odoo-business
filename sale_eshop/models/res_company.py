@@ -140,8 +140,7 @@ class ResCompany(models.Model):
 
     def _get_eshop_config_name(self, param_name):
         self.ensure_one()
-        db_prefix = self._cr.dbname.split("_")[0]
-        return f"sale_eshop.{param_name}__{db_prefix}__{self.id}"
+        return f"sale_eshop.{param_name}__{self.id}"
 
     # Compute Section
     def _compute_eshop_url(self):
