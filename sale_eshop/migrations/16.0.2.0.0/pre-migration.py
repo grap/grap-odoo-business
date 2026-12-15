@@ -53,3 +53,17 @@ def migrate(env, version):
         );
     """,
     )
+    openupgrade.logged_query(
+        env.cr,
+        """
+    UPDATE product_label
+        SET image_write_date = null
+        WHERE image_write_date is not null
+        AND id not in (
+            SELECT res_id
+            FROM ir_attachment
+            WHERE res_model = 'product.label'
+            AND res_field = 'image_1920'
+        );
+    """,
+    )
