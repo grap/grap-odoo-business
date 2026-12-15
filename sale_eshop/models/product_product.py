@@ -32,6 +32,7 @@ class ProductProduct(models.Model):
         "department_id",
         "default_code",
         "eshop_taxes_description",
+        "eshop_warning_text",
     ]
 
     _eshop_image_fields = ["image_1920", "image_512", "image_128"]
@@ -72,6 +73,11 @@ class ProductProduct(models.Model):
     )
 
     eshop_description = fields.Html()
+
+    eshop_warning_text = fields.Text(
+        help="Optional text displayed in 'warning' style."
+        " Put here important information, like seasonality of the product."
+    )
 
     eshop_taxes_description = fields.Char(
         compute="_compute_eshop_taxes_description",

@@ -28,6 +28,7 @@
         <field name="uom_id" ref="uom.product_uom_kgm" />
         <field name="uom_po_id" ref="uom.product_uom_kgm"/>
         <field name="description_sale">Description of Banana</field>
+        <field name="eshop_warning_text">This product comes from far away; please enjoy it in moderation</field>
         <field name="taxes_id" eval="[(4, ref('tax_15_vat_incl'))]"/>
         <field name="image_1920" type="base64" file="sale_eshop/static/src/img/demo/product_product/product_banana.jpg"/>
         <field name="label_ids" eval="[
