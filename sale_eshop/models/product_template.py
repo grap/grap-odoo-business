@@ -100,13 +100,12 @@ class ProductTemplate(models.Model):
         readonly=False,
     )
 
-    eshop_warning_text = fields.Float(
+    eshop_warning_text = fields.Text(
         compute=lambda x: x._compute_template_field_from_variant_field(
             "eshop_warning_text"
         ),
         inverse=lambda x: x._set_product_variant_field("eshop_warning_text"),
         readonly=False,
-        required=True,
     )
 
     eshop_taxes_description = fields.Char(
