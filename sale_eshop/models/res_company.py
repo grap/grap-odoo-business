@@ -176,30 +176,3 @@ class ResCompany(models.Model):
     @api.model
     def _get_eshop_domain(self):
         return [("id", "=", self.env.company.id)]
-
-    @api.model_create_multi
-    def create(self, vals_list):
-        companies = super().create(vals_list)
-        for company in companies:
-            company._create_parameter_if_not_exists()
-        return companies
-
-    def write(self, vals):
-        res = super().write(vals)
-        self._create_parameter_if_not_exists()
-
-        return res
-
-    def _create_parameter_if_not_exists(self):
-        IrConfigParameter = self.env["ir.config_parameter"].sudo()
-        for company in self.filtered(lambda x: x.has_eshop):
-            for config_name in ["eshop_url", "eshop_invalidation_key"]:
-                key = company._get_eshop_config_name(config_name)
-                param = IrConfigParameter.search([("key", "=", key)])
-                if not param:
-                    IrConfigParameter.create(
-                        {
-                            "key": key,
-                            "value": "unset",
-                        }
-                    )

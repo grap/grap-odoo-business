@@ -39,7 +39,6 @@
                     </group>
                     <group string="Technical Settings">
                         <field name="eshop_url"/>
-                        <field name="eshop_invalidation_key"/>
                     </group>
                 </group>
 
