@@ -203,9 +203,8 @@ class SaleOrder(models.Model):
     @api.model
     def eshop_confirm_sale_order(self, partner_id):
         order = self.eshop_get_current_sale_order(partner_id)
-        # Remove .with_delay because we need sale to be confirm right now in order
-        # to create invoice
-        order.with_context(send_email=True).action_confirm()
+        order.action_confirm()
+        order._send_order_confirmation_mail()
         return True
 
     @api.model
