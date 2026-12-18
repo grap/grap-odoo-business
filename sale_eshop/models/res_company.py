@@ -157,6 +157,21 @@ class ResCompany(models.Model):
                 company._get_eshop_config_name("eshop_invalidation_key")
             )
 
+    @api.constrains(
+        "has_eshop", "eshop_pay_on_site", "eshop_mollie_enabled", "eshop_wallet_enabled"
+    )
+    def _check_eshop_payments(self):
+        # At least one payment method
+        if (
+            self.has_eshop
+            and not self.eshop_pay_on_site
+            and not self.eshop_mollie_enabled
+            and not self.eshop_wallet_enabled
+        ):
+            raise ValidationError(
+                _("Eshop : You should choose at least one payment method.")
+            )
+
     # Overwrite section
     @api.model
     def _get_eshop_domain(self):
@@ -172,15 +187,6 @@ class ResCompany(models.Model):
     def write(self, vals):
         res = super().write(vals)
         self._create_parameter_if_not_exists()
-        # At least one payment method
-        if (
-            not self.eshop_pay_on_site
-            and not self.eshop_mollie_enabled
-            and not self.eshop_wallet_enabled
-        ):
-            raise ValidationError(
-                _("Eshop : You should choose at least one payment method.")
-            )
 
         return res
 
