@@ -157,24 +157,14 @@ class ResCompany(models.Model):
                 company._get_eshop_config_name("eshop_invalidation_key")
             )
 
-    # Overwrite section
-    @api.model
-    def _get_eshop_domain(self):
-        return [("id", "=", self.env.company.id)]
-
-    @api.model_create_multi
-    def create(self, vals_list):
-        companies = super().create(vals_list)
-        for company in companies:
-            company._create_parameter_if_not_exists()
-        return companies
-
-    def write(self, vals):
-        res = super().write(vals)
-        self._create_parameter_if_not_exists()
+    @api.constrains(
+        "has_eshop", "eshop_pay_on_site", "eshop_mollie_enabled", "eshop_wallet_enabled"
+    )
+    def _check_eshop_payments(self):
         # At least one payment method
         if (
-            not self.eshop_pay_on_site
+            self.has_eshop
+            and not self.eshop_pay_on_site
             and not self.eshop_mollie_enabled
             and not self.eshop_wallet_enabled
         ):
@@ -182,18 +172,7 @@ class ResCompany(models.Model):
                 _("Eshop : You should choose at least one payment method.")
             )
 
-        return res
-
-    def _create_parameter_if_not_exists(self):
-        IrConfigParameter = self.env["ir.config_parameter"].sudo()
-        for company in self.filtered(lambda x: x.has_eshop):
-            for config_name in ["eshop_url", "eshop_invalidation_key"]:
-                key = company._get_eshop_config_name(config_name)
-                param = IrConfigParameter.search([("key", "=", key)])
-                if not param:
-                    IrConfigParameter.create(
-                        {
-                            "key": key,
-                            "value": "unset",
-                        }
-                    )
+    # Overwrite section
+    @api.model
+    def _get_eshop_domain(self):
+        return [("id", "=", self.env.company.id)]
