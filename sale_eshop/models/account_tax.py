@@ -12,4 +12,4 @@ class AccountTax(models.Model):
     # Inherit Section
     _eshop_invalidation_type = "multiple"
 
-    _eshop_fields = ["description"]
+    _eshop_fields = ["name", "description"]

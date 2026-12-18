@@ -15,6 +15,7 @@
                     <group>
                         <group string="Basic Settings">
                             <field name="has_eshop"/>
+                            <field name="eshop_admin_partner_id" attrs="{'invisible' : [('has_eshop', '=', False)]}" />
                             <field name="eshop_image_128" widget="image" class="oe_avatar" attrs="{'invisible' : [('has_eshop', '=', False)]}"/>
                             <field name="eshop_title" attrs="{'invisible' : [('has_eshop', '=', False)]}"/>
                             <field name="eshop_minimum_price" attrs="{'invisible' : [('has_eshop', '=', False)]}"/>

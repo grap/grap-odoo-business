@@ -32,6 +32,7 @@ class ProductProduct(models.Model):
         "department_id",
         "default_code",
         "eshop_taxes_description",
+        "eshop_warning_text",
     ]
 
     _eshop_image_fields = ["image_1920", "image_512", "image_128"]
@@ -73,6 +74,11 @@ class ProductProduct(models.Model):
 
     eshop_description = fields.Html()
 
+    eshop_warning_text = fields.Text(
+        help="Optional text displayed in 'warning' style."
+        " Put here important information, like seasonality of the product."
+    )
+
     eshop_taxes_description = fields.Char(
         compute="_compute_eshop_taxes_description",
     )
@@ -82,7 +88,7 @@ class ProductProduct(models.Model):
     def _compute_eshop_taxes_description(self):
         for product in self:
             product.eshop_taxes_description = ", ".join(
-                product.mapped("taxes_id.description")
+                [x.description if x.description else x.name for x in product.taxes_id]
             )
 
     @api.depends(
@@ -164,12 +170,8 @@ class ProductProduct(models.Model):
                 "category_sequence": category.sequence,
                 "category_name": category.name,
                 "category_complete_name": category.complete_name,
-                "category_image_write_date": category.image_512 and category.write_date,
-                "category_image_write_date_hash": category.image_512
-                and hash(category.write_date),
-                "product_image_write_date": product.image_512 and product.write_date,
-                "product_image_write_date_hash": product.image_512
-                and hash(product.write_date),
+                "category_image_write_date": category.write_date,
+                "product_image_write_date": product.write_date,
                 "uom_id": tmpl.uom_id.id,
                 "uom_eshop_description": tmpl.uom_id.eshop_description,
                 "eshop_minimum_qty": product.eshop_minimum_qty,

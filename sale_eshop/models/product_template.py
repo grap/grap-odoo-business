@@ -33,6 +33,7 @@ class ProductTemplate(models.Model):
         "department_id",
         "default_code",
         "eshop_taxes_description",
+        "eshop_warning_text",
     ]
 
     _eshop_image_fields = ["image_1920", "image_512", "image_128"]
@@ -96,6 +97,14 @@ class ProductTemplate(models.Model):
             "eshop_description"
         ),
         inverse=lambda x: x._set_product_variant_field("eshop_description"),
+        readonly=False,
+    )
+
+    eshop_warning_text = fields.Text(
+        compute=lambda x: x._compute_template_field_from_variant_field(
+            "eshop_warning_text"
+        ),
+        inverse=lambda x: x._set_product_variant_field("eshop_warning_text"),
         readonly=False,
     )
 

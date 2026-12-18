@@ -2,7 +2,6 @@
 # @author: Sylvain LE GAL (https://twitter.com/legalsylvain)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-import hashlib
 
 from odoo import api, fields, models
 
@@ -12,47 +11,41 @@ class EshopWithImageMixin(models.AbstractModel):
     _inherit = "eshop.mixin"
     _description = "Eshop With Image Mixin"
 
-    _eshop_image_fields = ["image_1920", "image_512", "image_128"]
+    _eshop_image_fields = []
 
-    image_write_date = fields.Datetime(
-        readonly=True, default=lambda s: s._default_image_write_date()
-    )
-
-    image_write_date_hash = fields.Char(
-        compute="_compute_image_write_date_hash", store=True
-    )
-
-    # Compute Section
-    @api.depends("image_write_date")
-    def _compute_image_write_date_hash(self):
-        for item in self:
-            item.image_write_date_hash = hashlib.sha1(
-                str(item.image_write_date).encode("utf8")
-            ).hexdigest()
-
-    # Default Part
-    @api.model
-    def _default_image_write_date(self):
-        return self._get_image_write_date()
-
-    @api.model
-    def _get_image_write_date(self):
-        return fields.Datetime.now()
+    image_write_date = fields.Datetime(readonly=True)
 
     @api.model_create_multi
     def create(self, vals_list):
-        now = self._get_image_write_date()
+        now = fields.Datetime.now()
         for vals in vals_list:
-            vals.update({"image_write_date": now})
+            image_write_date = False
+            if any([vals.get(field) for field in self._eshop_image_fields]):
+                image_write_date = now
+            vals.update({"image_write_date": image_write_date})
         return super().create(vals_list)
+
+    def write(self, vals):
+        # Detect image modification before writing to database
+        image_fields = set(self._eshop_image_fields)
+        modified_image_fields = image_fields.intersection(vals.keys())
+
+        if modified_image_fields:
+            image_write_date = False
+            if any([vals.get(field) for field in self._eshop_image_fields]):
+                image_write_date = fields.Datetime.now()
+            vals["image_write_date"] = image_write_date
+
+        # Product template changed > propagate to variant
+        if modified_image_fields and self._name == "product.template":
+            self.product_variant_ids.write({"image_write_date": image_write_date})
+
+        return super().write(vals)
 
     # Overload section
     @api.model
     def _get_eshop_fields(self):
-        fields = super()._get_eshop_fields()
-        for field in fields:
-            if "image" in field:
-                fields.remove(field)
-        fields.append("image_write_date")
-        fields.append("image_write_date_hash")
-        return fields
+        result = super()._get_eshop_fields()
+        result = [x for x in result if "image" not in x]
+        result.append("image_write_date")
+        return result

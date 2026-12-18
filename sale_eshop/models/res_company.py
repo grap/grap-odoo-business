@@ -46,6 +46,7 @@ class ResCompany(models.Model):
         "eshop_hosting",
         "eshop_registered_capital",
         "eshop_consumer_mediation",
+        "eshop_admin_partner_id",
     ]
 
     _eshop_image_fields = ["eshop_image_128"]
@@ -93,18 +94,15 @@ class ResCompany(models.Model):
     # PAYMENT METHODS
     eshop_wallet_enabled = fields.Boolean(
         string="Enable Account Customer Wallet",
-        default=True,
         help="Permits your customer to pay with their wallet.",
     )
 
     eshop_wallet_recharge_bank = fields.Boolean(
-        string="Enable recharging Wallet account with bank transfer",
-        default=False,
+        string="Enable recharging Wallet account with bank transfer"
     )
 
     eshop_mollie_enabled = fields.Boolean(
-        string="Enable online payment with Mollie.com",
-        default=False,
+        string="Enable online payment with Mollie.com"
     )
 
     eshop_pay_on_site = fields.Boolean(
@@ -120,14 +118,17 @@ class ResCompany(models.Model):
     )
 
     # fields related to ir.config_parameter
-    eshop_url = fields.Char(
-        string="eShop URL",
-        compute="_compute_eshop_url",
-    )
+    eshop_url = fields.Char(string="eShop URL", compute="_compute_eshop_url")
 
     eshop_invalidation_key = fields.Char(
         string="Invalidation Key",
         compute="_compute_eshop_invalidation_key",
+    )
+
+    eshop_admin_partner_id = fields.Many2one(
+        comodel_name="res.partner",
+        help="This partner will have the possibility"
+        " to see the cache content in the eshop",
     )
 
     # Legal notices field
@@ -139,8 +140,7 @@ class ResCompany(models.Model):
 
     def _get_eshop_config_name(self, param_name):
         self.ensure_one()
-        db_prefix = self._cr.dbname.split("_")[0]
-        return f"sale_eshop.{param_name}__{db_prefix}__{self.id}"
+        return f"sale_eshop.{param_name}__{self.id}"
 
     # Compute Section
     def _compute_eshop_url(self):
