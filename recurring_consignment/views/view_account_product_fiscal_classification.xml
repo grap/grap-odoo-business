@@ -11,7 +11,7 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
         <field name="model">account.product.fiscal.classification</field>
         <field name="inherit_id" ref="account_product_fiscal_classification.view_account_product_fiscal_classification_form" />
         <field name="arch" type="xml">
-            <field name="active" position="before">
+            <field name="company_id" position="after">
                 <field name="consignor_partner_id" groups="recurring_consignment.group_consignment_manager"/>
             </field>
         </field>
